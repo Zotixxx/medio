@@ -5,11 +5,12 @@
  * Exposes:
  *   list_voices, search_voices, get_voice, download_voice, random_voice
  *
+ * search_voices now matches against:
+ *   - title, tags, language, mood, source
+ *   - search_phrases[*].text  (the actual spoken words, devanagari / hinglish / english)
+ *
  * Usage:
  *   node server.js
- *
- * Configure your MCP client (Claude Desktop, Cursor, Windsurf) to run this file
- * over stdio. It reads ../catalog.json relative to this file.
  */
 
 import fs from 'fs';
@@ -28,22 +29,57 @@ function loadCatalog() {
   return catalog;
 }
 
+/**
+ * Normalize text for matching: lowercase, strip accents/diacritics,
+ * collapse whitespace, remove punctuation.
+ */
+function normalize(text) {
+  if (!text) return '';
+  return String(text)
+    .toLowerCase()
+    .normalize('NFD')                        // split accented chars into base + combining marks
+    .replace(/[\u0300-\u036f]/g, '')         // remove combining marks (accents)
+    .replace(/[^a-z0-9\s\u0900-\u097f\u0b80-\u0bff\u0c00-\u0c7f\u0c80-\u0cff\u0d00-\u0d7f\u0d80-\u0dff\u0e00-\u0e7f\u0980-\u09ff\u0a00-\u0a7f\u0a80-\u0aff]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/**
+ * Check if a voice matches the given filters.
+ */
 function voiceMatchesFilter(v, { language, mood, tag, max_duration_seconds, keyword }) {
   if (language && v.language !== language) return false;
   if (mood && !v.mood.some(m => mood.includes(m))) return false;
   if (tag && !v.tags.some(t => tag.toLowerCase().split(',').includes(t.toLowerCase()))) return false;
   if (max_duration_seconds !== undefined && v.duration_seconds > max_duration_seconds) return false;
   if (keyword) {
-    const k = keyword.toLowerCase();
-    const haystack = [v.id, v.title, v.language, ...v.mood, ...v.tags, v.source].join(' ').toLowerCase();
+    const k = normalize(keyword);
+    if (!k) return false;
+
+    const haystackParts = [
+      v.id,
+      v.title,
+      v.language,
+      ...v.mood,
+      ...v.tags,
+      v.source || ''
+    ];
+
+    // Also search through search_phrases text
+    if (Array.isArray(v.search_phrases)) {
+      for (const phrase of v.search_phrases) {
+        haystackParts.push(phrase.text || '');
+        if (phrase.meaning) haystackParts.push(phrase.meaning);
+      }
+    }
+
+    const haystack = normalize(haystackParts.join(' '));
     if (!haystack.includes(k)) return false;
   }
   return true;
 }
 
 /* ---------- MCP protocol layer ---------- */
-
-const messages = []; // incoming line buffer
 
 function respond(obj) {
   process.stdout.write(JSON.stringify(obj) + '\n');
@@ -62,26 +98,24 @@ function handleRequest(rawLine) {
   try {
     req = JSON.parse(rawLine);
   } catch {
-    return; // ignore malformed lines
+    return;
   }
 
   const { id, method, params } = req;
 
-  // Initialize
   if (method === 'initialize') {
     successResponse(id, {
       protocolVersion: '2024-11-05',
       capabilities: { tools: {} },
-      serverInfo: { name: 'medio', version: '1.0.0' }
+      serverInfo: { name: 'medio', version: '1.1.0' }
     });
     return;
   }
 
   if (method === 'initialized') {
-    return; // notification, no response
+    return;
   }
 
-  // List available tools
   if (method === 'tools/list') {
     successResponse(id, {
       tools: [
@@ -102,11 +136,11 @@ function handleRequest(rawLine) {
         },
         {
           name: 'search_voices',
-          description: 'Full-text search over title, tags, language, mood, source.',
+          description: 'Search voices by keyword, language, mood, or spoken phrase (e.g. "ammi bacha le").',
           inputSchema: {
             type: 'object',
             properties: {
-              keyword: { type: 'string', description: 'Search keyword' },
+              keyword: { type: 'string', description: 'Search keyword or spoken phrase' },
               language: { type: 'string' },
               mood: { type: 'array', items: { type: 'string' } },
               max_duration_seconds: { type: 'number' },
@@ -149,7 +183,6 @@ function handleRequest(rawLine) {
     return;
   }
 
-  // Call a tool
   if (method === 'tools/call') {
     if (!catalog) loadCatalog();
     const { name, arguments: args = {} } = params;
@@ -192,7 +225,8 @@ function handleRequest(rawLine) {
           download_url: v.download_url,
           file: v.file,
           format: v.format,
-          duration_seconds: v.duration_seconds
+          duration_seconds: v.duration_seconds,
+          search_phrases: v.search_phrases || []
         };
       } else if (name === 'random_voice') {
         const pool = catalog.voices.filter(v =>
@@ -212,7 +246,6 @@ function handleRequest(rawLine) {
     return;
   }
 
-  // Unknown method
   errorResponse(id, -32601, `Method not found: ${method}`);
 }
 
@@ -236,7 +269,6 @@ process.stdin.on('end', () => {
   process.exit(0);
 });
 
-// Load catalog eagerly to fail fast on bad JSON
 try {
   loadCatalog();
   process.stderr.write('medio MCP server ready\n');

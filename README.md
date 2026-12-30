@@ -87,6 +87,14 @@ Each voice is one object:
 
 **Moods:** dramatic, comic, sarcastic, emotional, entry, villain, mass, romantic, news, political, devotional, other.
 
+**Search phrases** (`search_phrases` array): the actual words spoken in the clip, so agents can find a voice by what the user types. Each phrase has:
+- `text` — the spoken words (in Devanagari, Hinglish, Tamil, Telugu, Bengali, etc.)
+- `script` — `devanagari`, `hinglish`, `english`, `tamil`, `telugu`, `bengali`, `marathi`, `gujarati`, `kannada`, `malayalam`, or `punjabi`
+- `meaning` — English translation for context
+
+Example: a user types **"ammi bacha le"** (Hinglish) or **"अम्मी बचा ले"** (Devanagari) or **"mother save me"** (English), and the MCP server's `search_voices` tool returns the matching clip.
+
+
 ---
 
 ## How agents use it (MCP server)
