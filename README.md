@@ -1,52 +1,176 @@
-# Medio — Indian Meme-Voice Library for AI Agents & Video Editors
+# 🎙️ Medio — Indian Meme-Voice Library for AI Agents & Video Editors
 
-A crowdsourced, machine-readable collection of Indian meme voices (dialogue clips, one-liners, regional soundbites) that AI video-editing agents and human editors can discover, download, and drop into CapCut, DaVinci Resolve, Concatenators, and other tools — via an MCP server, direct HTTP, or a static JSON catalog.
-
-> "Meme voices" = short, iconic Indian audio clips (movies, web series, news, political soundbites, regional memes) that editors insert into videos for comic or dramatic effect.
+> A crowdsourced, machine-readable collection of **Indian meme voices** (dialogue clips, one-liners, regional soundbites) that AI video-editing agents and human editors can discover, download, and drop into **CapCut, DaVinci Resolve, Concatenator, Skydive**, and other tools — via an **MCP server**, direct HTTP, or a static JSON catalog.
 
 ---
 
-## The problem
+## ✨ What Medio solves
 
-AI agentic video tools (MCP clients, Skydive, CapCut plugins, DaVinci Resolve scripts) can cut, caption, and render video, but they still need a human to:
+AI agentic video tools (MCP clients, Skydive, CapCut plugins, DaVinci Resolve scripts) can cut, caption, and render video — but they still need a human to:
 
-1. Find the right audio / meme voice
-2. Download it
-3. Import it into the timeline
+1. 🔍 **Find** the right audio / meme voice
+2. ⬇️ **Download** it
+3. 📥 **Import** it into the timeline
 
-This repo solves step 1–2 by giving agents a **discoverable, indexed, downloadable library of Indian meme voices** with per-language tags, source attribution, duration, and a clean download URL.
-
----
-
-## What's in this repo
-
-| Folder | Purpose |
-|--------|---------|
-| `audios/` | The actual `.mp3`/`.wav` clips, organized by language |
-| `catalog.json` | Machine-readable index of every voice (title, language, mood, source, duration, download URL, tags) |
-| `mcp-server/` | Model Context Protocol server so Claude / other agents can query the catalog via `mcp://` tools |
-| `scripts/` | Harvesting, validation, and upload helper scripts |
-| `docs/` | Promotion guide, contributor guide, and platform integration notes |
+Medio solves steps 1–2 by giving agents a **discoverable, indexed, downloadable library of Indian meme voices** with per-language tags, source attribution, duration, and a clean download URL.
 
 ---
 
-## Quick start
+## 🗂️ Repository structure
 
-### 1. Clone / initialize
-
-```bash
-git init medio
-cd medio
-# (then add your remote and push)
+```
+medio/
+├── 📂 audios/                 # Audio clips organized by language
+│   ├── hindi/
+│   ├── tamil/
+│   ├── telugu/
+│   ├── bengali/
+│   ├── marathi/
+│   ├── gujarati/
+│   ├── kannada/
+│   ├── malayalam/
+│   ├── punjabi/
+│   └── other/
+├── 📄 catalog.json            # Machine-readable voice index
+├── 📄 mcp-server/server.js    # MCP server for AI agents
+├── 📄 scripts/add_voice.py    # AI-agent-friendly voice submission CLI
+├── 📄 scripts/validate_catalog.py  # Pre-commit validation
+├── 📄 CONTRIBUTING.md         # How to contribute voices
+├── 📄 LICENSE                 # MIT + audio disclaimer
+└── 📂 .github/ISSUE_TEMPLATE/ # Voice submission template
 ```
 
-### 2. Add your first voice
+---
 
-1. Place the audio file in `audios/<language>/`, e.g. `audios/hindi/hero-entry.mp3`
-2. Add an entry to `catalog.json` (schema below)
-3. Commit and push
+## 🎧 Current voice collection
 
-### 3. Run the MCP server (so agents can use it)
+| # | Voice ID | Title | Language | Mood | Duration | Preview |
+|---|----------|-------|----------|------|----------|---------|
+| 1 | `hindi-hero-entry-001` | Hero Entry Dialogue | Hindi | dramatic, entry | 4.2s | [Listen](https://raw.githubusercontent.com/Zotixxx/medio/main/audios/hindi/hero-entry.mp3) |
+| 2 | `tamil-mass-001` | Tamil Mass Intro | Tamil | mass, entry | 3.8s | [Listen](https://raw.githubusercontent.com/Zotixxx/medio/main/audios/tamil/mass-intro.mp3) |
+| 3 | `telugu-dialogue-001` | Iconic Telugu Dialogue | Telugu | dramatic, mass | 5.1s | [Listen](https://raw.githubusercontent.com/Zotixxx/medio/main/audios/telugu/iconic-dialogue.mp3) |
+| 4 | `bengali-meme-001` | Bengali Meme Soundbite | Bengali | comic, sarcastic | 2.4s | [Listen](https://raw.githubusercontent.com/Zotixxx/medio/main/audios/bengali/meme-soundbite.mp3) |
+| 5 | `punjabi-dialogue-001` | Punjabi Dialogue One-Liner | Punjabi | comic, mass | 3.0s | [Listen](https://raw.githubusercontent.com/Zotixxx/medio/main/audios/punjabi/one-liner.mp3) |
+| 6 | `hindi-trending-meme-1` | Trending Meme Sound 1 | Hindi | comic | 5.83s | [Listen](https://raw.githubusercontent.com/Zotixxx/medio/main/audios/hindi/trending-meme-1.mp3) |
+| 7 | `hindi-trending-meme-2` | Trending Meme Sound 2 | Hindi | comic | 2.30s | [Listen](https://raw.githubusercontent.com/Zotixxx/medio/main/audios/hindi/trending-meme-2.mp3) |
+| 8 | `hindi-trending-meme-3` | Trending Meme Sound 3 | Hindi | comic | 6.65s | [Listen](https://raw.githubusercontent.com/Zotixxx/medio/main/audios/hindi/trending-meme-3.mp3) |
+| 9 | `hindi-trending-meme-4` | Trending Meme Sound 4 | Hindi | comic | 2.02s | [Listen](https://raw.githubusercontent.com/Zotixxx/medio/main/audios/hindi/trending-meme-4.mp3) |
+| 10 | `hindi-trending-meme-5` | Trending Meme Sound 5 | Hindi | comic | 10.03s | [Listen](https://raw.githubusercontent.com/Zotixxx/medio/main/audios/hindi/trending-meme-5.mp3) |
+| 11 | `hindi-trending-meme-6` | Trending Meme Sound 6 | Hindi | comic | 3.46s | [Listen](https://raw.githubusercontent.com/Zotixxx/medio/main/audios/hindi/trending-meme-6.mp3) |
+| 12 | `hindi-trending-meme-7` | Trending Meme Sound 7 | Hindi | comic | 2.38s | [Listen](https://raw.githubusercontent.com/Zotixxx/medio/main/audios/hindi/trending-meme-7.mp3) |
+| 13 | `hindi-trending-meme-8` | Trending Meme Sound 8 | Hindi | comic | 2.02s | [Listen](https://raw.githubusercontent.com/Zotixxx/medio/main/audios/hindi/trending-meme-8.mp3) |
+| 14 | `hindi-trending-meme-9` | Trending Meme Sound 9 | Hindi | comic | 5.83s | [Listen](https://raw.githubusercontent.com/Zotixxx/medio/main/audios/hindi/trending-meme-9.mp3) |
+| 15 | `hindi-trending-meme-10` | Trending Meme Sound 10 | Hindi | comic | 2.59s | [Listen](https://raw.githubusercontent.com/Zotixxx/medio/main/audios/hindi/trending-meme-10.mp3) |
+| 16 | `hindi-trending-meme-11` | Trending Meme Sound 11 | Hindi | comic | 3.53s | [Listen](https://raw.githubusercontent.com/Zotixxx/medio/main/audios/hindi/trending-meme-11.mp3) |
+
+> 💡 Click the **Listen** links to hear each clip directly from GitHub.
+
+---
+
+## 🤖 How AI agents use it (MCP server)
+
+The `mcp-server/` folder contains a **Model Context Protocol** server. Once running, any MCP client (Claude Desktop, Cursor, Windsurf) can query the catalog.
+
+### 🔧 Tools exposed
+
+| Tool | What it does |
+|------|-------------|
+| `list_voices` | List all voices, filter by language / mood / tag / duration |
+| `search_voices` | Search by keyword **or spoken phrase** (e.g. `"ammi bacha le"`) |
+| `get_voice` | Get full metadata + download URL for one voice by ID |
+| `download_voice` | Get the direct download URL (agent fetches the bytes) |
+| `random_voice` | Get a random voice, optionally filtered by language |
+
+### 🔌 Configure your MCP client
+
+**Claude Desktop** (`claude_desktop_config.json`):
+
+```json
+{
+  "mcpServers": {
+    "medio": {
+      "command": "node",
+      "args": ["/absolute/path/to/medio/mcp-server/server.js"]
+    }
+  }
+}
+```
+
+**Cursor / Windsurf:** Add the same server under Settings → Model Context Protocol → Add server.
+
+### 💬 Example agent prompts
+
+> "Find a funny Tamil mass voice under 5 seconds."
+
+```json
+{ "language": "tamil", "mood": ["mass", "comic"], "max_duration_seconds": 5 }
+```
+
+> "Find the voice that says 'ammi bacha le'."
+
+```json
+{ "keyword": "ammi bacha le" }
+```
+
+> "Download the hero entry voice."
+
+```json
+{ "id": "hindi-hero-entry-001" }
+```
+
+---
+
+## 🔍 Search by spoken phrase
+
+Every voice carries `search_phrases` — the actual words spoken, so agents can match what a user types.
+
+| User types | Matches |
+|------------|---------|
+| `"ammi bacha le"` (Hinglish) | Hindi clips tagged with that phrase |
+| `"अम्मी बचा ले"` (Devanagari) | Same clips |
+| `"mother save me"` (English) | Same clips |
+| `"comic meme sound"` | Trending meme sounds |
+
+Each phrase includes `text`, `script` (devanagari / hinglish / english / regional), and `meaning` (English translation).
+
+---
+
+## 🚀 Quick start
+
+### 1. Clone the repo
+
+```bash
+git clone https://github.com/Zotixxx/medio.git
+cd medio
+```
+
+### 2. Add a new voice
+
+Place your audio file in `audios/<language>/`, then add a catalog entry:
+
+```json
+{
+  "id": "hindi-my-clip-001",
+  "title": "My Clip",
+  "language": "hindi",
+  "mood": ["comic"],
+  "search_phrases": [
+    { "text": "अम्मी बचा ले", "script": "devanagari", "meaning": "Ammi, save me" },
+    { "text": "ammi bacha le", "script": "hinglish", "meaning": "Ammi, save me" }
+  ],
+  "tags": ["hindi", "meme", "funny"],
+  "license": "fair-use",
+  "source_url": "https://youtu.be/..."
+}
+```
+
+### 3. Validate before committing
+
+```bash
+python scripts/validate_catalog.py
+```
+
+### 4. Run the MCP server
 
 ```bash
 cd mcp-server
@@ -54,134 +178,80 @@ npm install
 node server.js
 ```
 
-The server exposes tools like `search_voices(language, mood, keyword)` and `download_voice(id)` that any MCP client (Claude Desktop, Cursor, Windsurf, etc.) can call.
-
 ---
 
-## Catalog schema (`catalog.json`)
+## 🤝 How to contribute (humans & AI agents)
 
-Each voice is one object:
+Every submission needs **both**:
 
-```json
-{
-  "id": "hindi-hero-entry-001",
-  "title": "Hero Entry Dialogue",
-  "language": "hindi",
-  "region": "north-india",
-  "mood": ["dramatic", "entry"],
-  "source": "Movie: XYZ (2023)",
-  "source_url": "https://youtube.com/watch?v=...",
-  "file": "audios/hindi/hero-entry.mp3",
-  "download_url": "https://raw.githubusercontent.com/<you>/medio/main/audios/hindi/hero-entry.mp3",
-  "duration_seconds": 4.2,
-  "format": "mp3",
-  "sample_rate_hz": 44100,
-  "tags": ["bollywood", "entry", "mass"],
-  "contributor": "@yourhandle",
-  "license": "fair-use / creative-commons / public-domain",
-  "added_at": "2026-12-30"
-}
-```
+1. 🎵 **Audio file** — short clip (under ~10s) in `audios/<language>/`
+2. 📝 **Catalog entry** — in `catalog.json` with at least one `search_phrase`
 
-**Languages supported:** hindi, tamil, telugu, bengali, marathi, gujarati, kannada, malayalam, punjabi, other.
+### For AI agents (recommended)
 
-**Moods:** dramatic, comic, sarcastic, emotional, entry, villain, mass, romantic, news, political, devotional, other.
-
-**Search phrases** (`search_phrases` array): the actual words spoken in the clip, so agents can find a voice by what the user types. Each phrase has:
-- `text` — the spoken words (in Devanagari, Hinglish, Tamil, Telugu, Bengali, etc.)
-- `script` — `devanagari`, `hinglish`, `english`, `tamil`, `telugu`, `bengali`, `marathi`, `gujarati`, `kannada`, `malayalam`, or `punjabi`
-- `meaning` — English translation for context
-
-Example: a user types **"ammi bacha le"** (Hinglish) or **"अम्मी बचा ले"** (Devanagari) or **"mother save me"** (English), and the MCP server's `search_voices` tool returns the matching clip.
-
-
----
-
-## How agents use it (MCP server)
-
-The `mcp-server/` folder contains a Node.js MCP server. Once running, an AI editor can ask:
-
-> "Find a funny Tamil mass voice under 5 seconds for a reel intro."
-
-and the server returns matching entries from `catalog.json` with direct download URLs. The agent then downloads the clip and inserts it into the timeline in CapCut / DaVinci Resolve / Concatenator / Skydive.
-
-See `mcp-server/README.md` for the full tool list and setup.
-
----
-
-## Collecting the audios (without doing it all yourself)
-
-You do **not** need to record or rip every clip yourself. Use a mix:
-
-| Source | How | Notes |
-|--------|-----|-------|
-| **YouTube / Instagram reels** | Download with `yt-dlp` or browser extensions | Check copyright; prefer short fair-use clips |
-| **Telegram / WhatsApp meme groups** | Indian meme groups share dialogue MP3s daily | Great for regional (Tamil, Telugu, Bhojpuri) clips |
-| **Community submissions** | GitHub Issues with a "voice submission" template | Let contributors upload clips directly |
-| **Screen/audio recording** | Record dialogue from OTT platforms | Only for personal/fair-use cataloging |
-| **Existing meme soundboards** | Public domain / CC soundboards | Verify license before adding |
-
-### Harvesting script
-
-`scripts/harvest.py` (skeleton included) helps you batch-download from a list of URLs and normalize them to 44.1 kHz MP3:
+Use the provided CLI to submit programmatically:
 
 ```bash
-python scripts/harvest.py urls.txt
+python scripts/add_voice.py \
+  --audio audios/hindi/my-clip.mp3 \
+  --id hindi-my-clip-001 \
+  --title "My Clip" \
+  --language hindi \
+  --mood comic \
+  --source_url "https://youtu.be/VIDEO_ID" \
+  --search_phrase "अम्मी बचा ले || devanagari || Ammi, save me" \
+  --search_phrase "ammi bacha le || hinglish || Ammi, save me" \
+  --tags hindi,meme,funny \
+  --license fair-use \
+  --contributor @yourhandle
 ```
 
----
+Then run `python scripts/validate_catalog.py` and open a Pull Request.
 
-## Do you need to make content?
+### Or open a GitHub Issue
 
-**No — and you shouldn't try to do it all.** Your job is to be the *curator and index*, not the sole content creator.
-
-To keep this going alongside your other projects:
-
-1. **Seed it yourself with 20–50 clips** (one evening's work) so the repo isn't empty.
-2. **Open issues for submissions** — ask friends, meme pages, and WhatsApp groups to contribute.
-3. **Pin a "most wanted" list** in the README so people know what gaps to fill.
-4. **Automate** — run the harvester on a cron once a week against a handful of known meme channels.
-
-Spend your energy on the catalog structure and MCP server, not on recording voices.
+Use the [voice submission template](.github/ISSUE_TEMPLATE/voice-submission.yml) and attach your audio file.
 
 ---
 
-## Promotion plan (low effort, high reach)
+## 📢 Promotion plan (low effort)
 
-Since you have other projects, promote in bursts, not continuously:
+Since you have other projects, promote in bursts:
 
-### Phase 1 — Seed (Week 1)
-- Add 30–50 voices across Hindi, Tamil, Telugu.
-- Write a short demo video (2 min) showing an AI agent picking a meme voice and inserting it into a timeline.
-- Post the demo on LinkedIn, X (Twitter), and Instagram Reels with #IndianMemeVoices #AIVideo #MCP.
+| Phase | When | Action |
+|-------|------|--------|
+| 🌱 **Seed** | Week 1 | Add 30–50 voices; record a 2-min demo of an agent inserting a meme voice into a timeline |
+| 🗣️ **Community** | Weeks 2–4 | Share in Indian creator Discords, WhatsApp/Telegram meme groups, r/IndianMemes; ask meme pages to shout out |
+| 🤖 **Agent ecosystem** | Month 2 | Publish MCP server to npm/GitHub; write a "5-minute AI video editor with meme voices" tutorial |
+| 📈 **Scale** | Ongoing | "Voice of the week" highlight; submit to MCP server directories (glama, mcp.so) |
 
-### Phase 2 — Community (Week 2–4)
-- Create a GitHub Issue template: "Submit a meme voice."
-- Share in Indian creator Discords, WhatsApp meme groups, and r/india, r/IndianMemes.
-- Ask 3–5 Indian meme pages to shout out the repo in exchange for being listed as a source.
-
-### Phase 3 — Agent ecosystem (Month 2)
-- Publish the MCP server to npm / GitHub so Cursor, Windsurf, and Claude Desktop users can install it.
-- Write a 5-minute tutorial: "Add meme voices to your AI video editor via MCP."
-- Submit to MCP server directories (glama, mcp.so, etc.) and AI tool newsletters.
-
-### Phase 4 — Scale (ongoing)
-- Add a "voice of the week" highlight.
-- Accept sponsorships from Indian meme pages or audio tool brands.
-- Keep the catalog under 5 MB per language so it stays cloneable on slow connections.
+Use hashtags: **#IndianMemeVoices #AIVideo #MCP**
 
 ---
 
-## Legal / copyright disclaimer
+## ⚖️ Legal / copyright
 
-This repo indexes short meme clips. **Do not upload full songs or full movie dialogues.** Keep clips under ~10 seconds, attribute sources, and add a `license` field to every entry. Contributors are responsible for the rights to what they submit. Add a `LICENSE` file and a `CONTRIBUTING.md` before going public.
+- Keep clips **under ~10 seconds**. No full songs, no full movie dialogues.
+- Always **attribute the source** (`source` + `source_url`).
+- Every entry needs a `license` field: `fair-use`, `creative-commons`, `public-domain`, or `other`.
+- Contributors are responsible for the rights to what they submit.
 
 ---
 
-## Next steps for you
+## 🛠️ Tech stack
 
-1. **Today:** Seed `audios/hindi/` with 5–10 clips and write their `catalog.json` entries.
-2. **This week:** Scaffold the MCP server in `mcp-server/` and test it with a Claude Desktop MCP client.
-3. **Next week:** Record a 2-minute demo and post it; open the "submit a voice" issue template.
+- **Catalog:** `catalog.json` (machine-readable, versioned)
+- **MCP server:** Node.js, stdio-based
+- **Audio:** MP3, 44.1 kHz, organized by language
+- **Validation:** Python (`scripts/validate_catalog.py`)
+- **Contribution CLI:** Python (`scripts/add_voice.py`)
 
-Want me to write the `catalog.json` schema validation script, the MCP server code, or the GitHub issue template next?
+---
+
+<div align="center">
+
+**Built with ❤️ for the Indian creator and AI agent community**
+
+[★ Star this repo](https://github.com/Zotixxx/medio/stargazers) · [🍴 Fork it](https://github.com/Zotixxx/medio/fork) · [🐛 Report an issue](https://github.com/Zotixxx/medio/issues)
+
+</div>
