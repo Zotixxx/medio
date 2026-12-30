@@ -226,6 +226,10 @@ function handleRequest(rawLine) {
           file: v.file,
           format: v.format,
           duration_seconds: v.duration_seconds,
+          license: v.license,
+          commercial_use: v.commercial_use,
+          attribution_required: v.attribution_required,
+          rights_notes: v.rights_notes,
           search_phrases: v.search_phrases || []
         };
       } else if (name === 'random_voice') {

@@ -1,660 +1,430 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Indian meme-voice library catalog. See README.md for the full field reference.",
-  "languages": [
-    "hindi",
-    "tamil",
-    "telugu",
-    "bengali",
-    "marathi",
-    "gujarati",
-    "kannada",
-    "malayalam",
-    "punjabi",
-    "other"
-  ],
-  "moods": [
-    "dramatic",
-    "comic",
-    "sarcastic",
-    "emotional",
-    "entry",
-    "villain",
-    "mass",
-    "romantic",
-    "news",
-    "political",
-    "devotional",
-    "other"
-  ],
-  "scripts": [
-    "devanagari",
-    "hinglish",
-    "english",
-    "tamil",
-    "telugu",
-    "bengali",
-    "marathi",
-    "gujarati",
-    "kannada",
-    "malayalam",
-    "punjabi"
-  ],
+  "languages": ["hindi", "tamil", "telugu", "bengali", "marathi", "gujarati", "kannada", "malayalam", "punjabi", "other"],
+  "moods": ["dramatic", "comic", "sarcastic", "emotional", "entry", "villain", "mass", "romantic", "news", "political", "devotional", "other"],
+  "scripts": ["devanagari", "hinglish", "english", "tamil", "telugu", "bengali", "marathi", "gujarati", "kannada", "malayalam", "punjabi"],
   "voices": [
     {
       "id": "hindi-hero-entry-001",
-      "title": "Hero Entry Dialogue",
+      "title": "Ammi Bacha Le — Hero Entry",
       "language": "hindi",
       "region": "north-india",
-      "mood": [
-        "dramatic",
-        "entry"
-      ],
+      "mood": ["dramatic", "entry"],
       "source": "Bollywood mass movie (example)",
       "source_url": "https://youtube.com/watch?v=EXAMPLE",
+      "source_timestamp_seconds": null,
       "file": "audios/hindi/hero-entry.mp3",
       "download_url": "https://raw.githubusercontent.com/Zotixxx/medio/main/audios/hindi/hero-entry.mp3",
       "duration_seconds": 4.2,
       "format": "mp3",
       "sample_rate_hz": 44100,
-      "tags": [
-        "bollywood",
-        "entry",
-        "mass",
-        "hero"
-      ],
+      "tags": ["bollywood", "entry", "mass", "hero"],
       "search_phrases": [
-        {
-          "text": "अम्मी बचा ले",
-          "script": "devanagari",
-          "meaning": "Ammi, save me"
-        },
-        {
-          "text": "ammi bacha le",
-          "script": "hinglish",
-          "meaning": "Ammi, save me"
-        },
-        {
-          "text": "mother save me",
-          "script": "english",
-          "meaning": "mother save me"
-        }
+        { "text": "अम्मी बचा ले", "script": "devanagari", "meaning": "Ammi, save me" },
+        { "text": "ammi bacha le", "script": "hinglish", "meaning": "Ammi, save me" },
+        { "text": "ammi bacha le re", "script": "hinglish", "meaning": "Ammi, save me (with emphasis)" },
+        { "text": "mother save me", "script": "english", "meaning": "mother save me" }
       ],
       "contributor": "@you",
       "license": "fair-use",
+      "commercial_use": false,
+      "attribution_required": true,
+      "rights_notes": "Short clip from Bollywood movie. Fair-use claim; verify rights before commercial use.",
       "added_at": "2026-12-30"
     },
     {
       "id": "tamil-mass-001",
-      "title": "Tamil Mass Intro",
+      "title": "Naan Varugiren — Tamil Mass Intro",
       "language": "tamil",
       "region": "tamil-nadu",
-      "mood": [
-        "mass",
-        "entry"
-      ],
+      "mood": ["mass", "entry"],
       "source": "Kollywood movie (example)",
       "source_url": "https://youtube.com/watch?v=EXAMPLE",
+      "source_timestamp_seconds": null,
       "file": "audios/tamil/mass-intro.mp3",
       "download_url": "https://raw.githubusercontent.com/Zotixxx/medio/main/audios/tamil/mass-intro.mp3",
       "duration_seconds": 3.8,
       "format": "mp3",
       "sample_rate_hz": 44100,
-      "tags": [
-        "kollywood",
-        "mass",
-        "entry",
-        "thalapathy"
-      ],
+      "tags": ["kollywood", "mass", "entry", "thalapathy"],
       "search_phrases": [
-        {
-          "text": "நான் வருகிறேன்",
-          "script": "tamil",
-          "meaning": "I am coming"
-        },
-        {
-          "text": "naan varuven",
-          "script": "hinglish",
-          "meaning": "I am coming"
-        }
+        { "text": "நான் வருகிறேன்", "script": "tamil", "meaning": "I am coming" },
+        { "text": "naan varuven", "script": "hinglish", "meaning": "I am coming" }
       ],
       "contributor": "@you",
       "license": "fair-use",
+      "commercial_use": false,
+      "attribution_required": true,
+      "rights_notes": "Short clip from Kollywood movie. Fair-use claim; verify rights before commercial use.",
       "added_at": "2026-12-30"
     },
     {
       "id": "telugu-dialogue-001",
-      "title": "Iconic Telugu Dialogue",
+      "title": "Nannu Kaapadu — Telugu Dialogue",
       "language": "telugu",
       "region": "andhra-telangana",
-      "mood": [
-        "dramatic",
-        "mass"
-      ],
+      "mood": ["dramatic", "mass"],
       "source": "Tollywood movie (example)",
       "source_url": "https://youtube.com/watch?v=EXAMPLE",
+      "source_timestamp_seconds": null,
       "file": "audios/telugu/iconic-dialogue.mp3",
       "download_url": "https://raw.githubusercontent.com/Zotixxx/medio/main/audios/telugu/iconic-dialogue.mp3",
       "duration_seconds": 5.1,
       "format": "mp3",
       "sample_rate_hz": 44100,
-      "tags": [
-        "tollywood",
-        "dialogue",
-        "mass"
-      ],
+      "tags": ["tollywood", "dialogue", "mass"],
       "search_phrases": [
-        {
-          "text": "నన్ను కాపాడు",
-          "script": "telugu",
-          "meaning": "save me"
-        },
-        {
-          "text": "nannu kaapadu",
-          "script": "hinglish",
-          "meaning": "save me"
-        }
+        { "text": "నన్ను కాపాడు", "script": "telugu", "meaning": "save me" },
+        { "text": "nannu kaapadu", "script": "hinglish", "meaning": "save me" }
       ],
       "contributor": "@you",
       "license": "fair-use",
+      "commercial_use": false,
+      "attribution_required": true,
+      "rights_notes": "Short clip from Tollywood movie. Fair-use claim; verify rights before commercial use.",
       "added_at": "2026-12-30"
     },
     {
       "id": "bengali-meme-001",
-      "title": "Bengali Meme Soundbite",
+      "title": "Amake Bachao — Bengali Meme",
       "language": "bengali",
       "region": "west-bengal",
-      "mood": [
-        "comic",
-        "sarcastic"
-      ],
+      "mood": ["comic", "sarcastic"],
       "source": "Bengali meme page (example)",
       "source_url": "https://instagram.com/reel/EXAMPLE",
+      "source_timestamp_seconds": null,
       "file": "audios/bengali/meme-soundbite.mp3",
       "download_url": "https://raw.githubusercontent.com/Zotixxx/medio/main/audios/bengali/meme-soundbite.mp3",
       "duration_seconds": 2.4,
       "format": "mp3",
       "sample_rate_hz": 44100,
-      "tags": [
-        "bengali",
-        "meme",
-        "comic",
-        "sarcastic"
-      ],
+      "tags": ["bengali", "meme", "comic", "sarcastic"],
       "search_phrases": [
-        {
-          "text": "আমাকে বাঁচাও",
-          "script": "bengali",
-          "meaning": "save me"
-        },
-        {
-          "text": "amake bachao",
-          "script": "hinglish",
-          "meaning": "save me"
-        }
+        { "text": "আমাকে বাঁচাও", "script": "bengali", "meaning": "save me" },
+        { "text": "amake bachao", "script": "hinglish", "meaning": "save me" }
       ],
       "contributor": "@you",
       "license": "fair-use",
+      "commercial_use": false,
+      "attribution_required": true,
+      "rights_notes": "Short clip from Bengali meme page. Fair-use claim; verify rights before commercial use.",
       "added_at": "2026-12-30"
     },
     {
       "id": "punjabi-dialogue-001",
-      "title": "Punjabi Dialogue One-Liner",
+      "title": "Mannu Bachao — Punjabi Dialogue",
       "language": "punjabi",
       "region": "punjab",
-      "mood": [
-        "comic",
-        "mass"
-      ],
+      "mood": ["comic", "mass"],
       "source": "Pollywood movie (example)",
       "source_url": "https://youtube.com/watch?v=EXAMPLE",
+      "source_timestamp_seconds": null,
       "file": "audios/punjabi/one-liner.mp3",
       "download_url": "https://raw.githubusercontent.com/Zotixxx/medio/main/audios/punjabi/one-liner.mp3",
       "duration_seconds": 3.0,
       "format": "mp3",
       "sample_rate_hz": 44100,
-      "tags": [
-        "pollywood",
-        "dialogue",
-        "comic"
-      ],
+      "tags": ["pollywood", "dialogue", "comic"],
       "search_phrases": [
-        {
-          "text": "ਮੈਨੂੰ ਬਚਾਓ",
-          "script": "punjabi",
-          "meaning": "save me"
-        },
-        {
-          "text": "mannu bachao",
-          "script": "hinglish",
-          "meaning": "save me"
-        }
+        { "text": "ਮੈਨੂੰ ਬਚਾਓ", "script": "punjabi", "meaning": "save me" },
+        { "text": "mannu bachao", "script": "hinglish", "meaning": "save me" }
       ],
       "contributor": "@you",
       "license": "fair-use",
+      "commercial_use": false,
+      "attribution_required": true,
+      "rights_notes": "Short clip from Pollywood movie. Fair-use claim; verify rights before commercial use.",
       "added_at": "2026-12-30"
     },
     {
-      "id": "hindi-trending-meme-1",
-      "title": "Trending Meme Sound 1",
+      "id": "hindi-ammi-bacha-le-001",
+      "title": "Ammi Bacha Le — Trending Meme",
       "language": "hindi",
       "region": "india",
-      "mood": [
-        "comic"
-      ],
+      "mood": ["comic"],
       "source": "YouTube: TOP 10 Trending memes sounds",
       "source_url": "https://youtu.be/hFlw4XCWEuU",
+      "source_timestamp_seconds": null,
       "file": "audios/hindi/trending-meme-1.mp3",
       "download_url": "https://raw.githubusercontent.com/Zotixxx/medio/main/audios/hindi/trending-meme-1.mp3",
       "duration_seconds": 5.832,
       "format": "mp3",
       "sample_rate_hz": 44100,
-      "tags": [
-        "hindi",
-        "meme",
-        "trending",
-        "funny",
-        "extracted"
-      ],
+      "tags": ["hindi", "meme", "trending", "funny", "extracted"],
       "search_phrases": [
-        {
-          "text": "अम्मी बचा ले",
-          "script": "devanagari",
-          "meaning": "Ammi, save me"
-        },
-        {
-          "text": "ammi bacha le",
-          "script": "hinglish",
-          "meaning": "Ammi, save me"
-        },
-        {
-          "text": "mother save me",
-          "script": "english",
-          "meaning": "mother save me"
-        }
+        { "text": "अम्मी बचा ले", "script": "devanagari", "meaning": "Ammi, save me" },
+        { "text": "ammi bacha le", "script": "hinglish", "meaning": "Ammi, save me" },
+        { "text": "ammi bacha le re", "script": "hinglish", "meaning": "Ammi, save me (with emphasis)" },
+        { "text": "mother save me", "script": "english", "meaning": "mother save me" }
       ],
       "contributor": "",
       "license": "fair-use",
+      "commercial_use": false,
+      "attribution_required": true,
+      "rights_notes": "Extracted from YouTube compilation. Fair-use claim; original source and timestamp unknown. Verify rights before commercial use.",
       "added_at": "2026-12-30"
     },
     {
-      "id": "hindi-trending-meme-2",
-      "title": "Trending Meme Sound 2",
+      "id": "hindi-are-bhai-001",
+      "title": "Are Bhai — Trending Meme",
       "language": "hindi",
       "region": "india",
-      "mood": [
-        "comic"
-      ],
+      "mood": ["comic"],
       "source": "YouTube: TOP 10 Trending memes sounds",
       "source_url": "https://youtu.be/hFlw4XCWEuU",
+      "source_timestamp_seconds": null,
       "file": "audios/hindi/trending-meme-2.mp3",
       "download_url": "https://raw.githubusercontent.com/Zotixxx/medio/main/audios/hindi/trending-meme-2.mp3",
       "duration_seconds": 2.304,
       "format": "mp3",
       "sample_rate_hz": 44100,
-      "tags": [
-        "hindi",
-        "meme",
-        "trending",
-        "funny",
-        "extracted"
-      ],
+      "tags": ["hindi", "meme", "trending", "funny", "extracted"],
       "search_phrases": [
-        {
-          "text": "are bhai",
-          "script": "hinglish",
-          "meaning": "oh brother"
-        },
-        {
-          "text": "अरे भाई",
-          "script": "devanagari",
-          "meaning": "oh brother"
-        }
+        { "text": "are bhai", "script": "hinglish", "meaning": "oh brother" },
+        { "text": "अरे भाई", "script": "devanagari", "meaning": "oh brother" },
+        { "text": "are bhai re", "script": "hinglish", "meaning": "oh brother (with emphasis)" }
       ],
       "contributor": "",
       "license": "fair-use",
+      "commercial_use": false,
+      "attribution_required": true,
+      "rights_notes": "Extracted from YouTube compilation. Fair-use claim; original source and timestamp unknown. Verify rights before commercial use.",
       "added_at": "2026-12-30"
     },
     {
-      "id": "hindi-trending-meme-3",
-      "title": "Trending Meme Sound 3",
+      "id": "hindi-ye-kya-hua-001",
+      "title": "Ye Kya Hua — Trending Meme",
       "language": "hindi",
       "region": "india",
-      "mood": [
-        "comic"
-      ],
+      "mood": ["comic"],
       "source": "YouTube: TOP 10 Trending memes sounds",
       "source_url": "https://youtu.be/hFlw4XCWEuU",
+      "source_timestamp_seconds": null,
       "file": "audios/hindi/trending-meme-3.mp3",
       "download_url": "https://raw.githubusercontent.com/Zotixxx/medio/main/audios/hindi/trending-meme-3.mp3",
       "duration_seconds": 6.651,
       "format": "mp3",
       "sample_rate_hz": 44100,
-      "tags": [
-        "hindi",
-        "meme",
-        "trending",
-        "funny",
-        "extracted"
-      ],
+      "tags": ["hindi", "meme", "trending", "funny", "extracted"],
       "search_phrases": [
-        {
-          "text": "ye kya hua",
-          "script": "hinglish",
-          "meaning": "what happened"
-        },
-        {
-          "text": "यह क्या हुआ",
-          "script": "devanagari",
-          "meaning": "what happened"
-        }
+        { "text": "ye kya hua", "script": "hinglish", "meaning": "what happened" },
+        { "text": "यह क्या हुआ", "script": "devanagari", "meaning": "what happened" },
+        { "text": "ye kya hua re", "script": "hinglish", "meaning": "what happened (with emphasis)" }
       ],
       "contributor": "",
       "license": "fair-use",
+      "commercial_use": false,
+      "attribution_required": true,
+      "rights_notes": "Extracted from YouTube compilation. Fair-use claim; original source and timestamp unknown. Verify rights before commercial use.",
       "added_at": "2026-12-30"
     },
     {
       "id": "hindi-trending-meme-4",
-      "title": "Trending Meme Sound 4",
+      "title": "Viral Comedy Sound 4",
       "language": "hindi",
       "region": "india",
-      "mood": [
-        "comic"
-      ],
+      "mood": ["comic"],
       "source": "YouTube: 15+ Trending Sound Effects | Viral Meme & Comedy Audio Pack",
       "source_url": "https://youtu.be/u21O25aFKzE",
+      "source_timestamp_seconds": null,
       "file": "audios/hindi/trending-meme-4.mp3",
       "download_url": "https://raw.githubusercontent.com/Zotixxx/medio/main/audios/hindi/trending-meme-4.mp3",
       "duration_seconds": 2.016,
       "format": "mp3",
       "sample_rate_hz": 44100,
-      "tags": [
-        "hindi",
-        "meme",
-        "trending",
-        "funny",
-        "extracted"
-      ],
+      "tags": ["hindi", "meme", "trending", "funny", "extracted"],
       "search_phrases": [
-        {
-          "text": "comic meme sound",
-          "script": "english",
-          "meaning": "comic meme sound"
-        },
-        {
-          "text": "viral comedy audio",
-          "script": "hinglish",
-          "meaning": "viral comedy audio"
-        }
+        { "text": "comic meme sound", "script": "english", "meaning": "comic meme sound" },
+        { "text": "viral comedy audio", "script": "hinglish", "meaning": "viral comedy audio" }
       ],
       "contributor": "",
       "license": "fair-use",
+      "commercial_use": false,
+      "attribution_required": true,
+      "rights_notes": "Extracted from YouTube compilation. Fair-use claim; original source and timestamp unknown. Verify rights before commercial use.",
       "added_at": "2026-12-30"
     },
     {
       "id": "hindi-trending-meme-5",
-      "title": "Trending Meme Sound 5",
+      "title": "Viral Comedy Sound 5",
       "language": "hindi",
       "region": "india",
-      "mood": [
-        "comic"
-      ],
+      "mood": ["comic"],
       "source": "YouTube: 15+ Trending Sound Effects | Viral Meme & Comedy Audio Pack",
       "source_url": "https://youtu.be/u21O25aFKzE",
+      "source_timestamp_seconds": null,
       "file": "audios/hindi/trending-meme-5.mp3",
       "download_url": "https://raw.githubusercontent.com/Zotixxx/medio/main/audios/hindi/trending-meme-5.mp3",
       "duration_seconds": 10.032,
       "format": "mp3",
       "sample_rate_hz": 44100,
-      "tags": [
-        "hindi",
-        "meme",
-        "trending",
-        "funny",
-        "extracted"
-      ],
+      "tags": ["hindi", "meme", "trending", "funny", "extracted"],
       "search_phrases": [
-        {
-          "text": "comic meme sound",
-          "script": "english",
-          "meaning": "comic meme sound"
-        },
-        {
-          "text": "viral comedy audio",
-          "script": "hinglish",
-          "meaning": "viral comedy audio"
-        }
+        { "text": "comic meme sound", "script": "english", "meaning": "comic meme sound" },
+        { "text": "viral comedy audio", "script": "hinglish", "meaning": "viral comedy audio" }
       ],
       "contributor": "",
       "license": "fair-use",
+      "commercial_use": false,
+      "attribution_required": true,
+      "rights_notes": "Extracted from YouTube compilation. Fair-use claim; original source and timestamp unknown. Verify rights before commercial use.",
       "added_at": "2026-12-30"
     },
     {
       "id": "hindi-trending-meme-6",
-      "title": "Trending Meme Sound 6",
+      "title": "Viral Comedy Sound 6",
       "language": "hindi",
       "region": "india",
-      "mood": [
-        "comic"
-      ],
+      "mood": ["comic"],
       "source": "YouTube: 15+ Trending Sound Effects | Viral Meme & Comedy Audio Pack",
       "source_url": "https://youtu.be/u21O25aFKzE",
+      "source_timestamp_seconds": null,
       "file": "audios/hindi/trending-meme-6.mp3",
       "download_url": "https://raw.githubusercontent.com/Zotixxx/medio/main/audios/hindi/trending-meme-6.mp3",
       "duration_seconds": 3.456,
       "format": "mp3",
       "sample_rate_hz": 44100,
-      "tags": [
-        "hindi",
-        "meme",
-        "trending",
-        "funny",
-        "extracted"
-      ],
+      "tags": ["hindi", "meme", "trending", "funny", "extracted"],
       "search_phrases": [
-        {
-          "text": "comic meme sound",
-          "script": "english",
-          "meaning": "comic meme sound"
-        },
-        {
-          "text": "viral comedy audio",
-          "script": "hinglish",
-          "meaning": "viral comedy audio"
-        }
+        { "text": "comic meme sound", "script": "english", "meaning": "comic meme sound" },
+        { "text": "viral comedy audio", "script": "hinglish", "meaning": "viral comedy audio" }
       ],
       "contributor": "",
       "license": "fair-use",
+      "commercial_use": false,
+      "attribution_required": true,
+      "rights_notes": "Extracted from YouTube compilation. Fair-use claim; original source and timestamp unknown. Verify rights before commercial use.",
       "added_at": "2026-12-30"
     },
     {
       "id": "hindi-trending-meme-7",
-      "title": "Trending Meme Sound 7",
+      "title": "Viral Comedy Sound 7",
       "language": "hindi",
       "region": "india",
-      "mood": [
-        "comic"
-      ],
+      "mood": ["comic"],
       "source": "YouTube: 15+ Trending Sound Effects | Viral Meme & Comedy Audio Pack",
       "source_url": "https://youtu.be/u21O25aFKzE",
+      "source_timestamp_seconds": null,
       "file": "audios/hindi/trending-meme-7.mp3",
       "download_url": "https://raw.githubusercontent.com/Zotixxx/medio/main/audios/hindi/trending-meme-7.mp3",
       "duration_seconds": 2.376,
       "format": "mp3",
       "sample_rate_hz": 44100,
-      "tags": [
-        "hindi",
-        "meme",
-        "trending",
-        "funny",
-        "extracted"
-      ],
+      "tags": ["hindi", "meme", "trending", "funny", "extracted"],
       "search_phrases": [
-        {
-          "text": "comic meme sound",
-          "script": "english",
-          "meaning": "comic meme sound"
-        },
-        {
-          "text": "viral comedy audio",
-          "script": "hinglish",
-          "meaning": "viral comedy audio"
-        }
+        { "text": "comic meme sound", "script": "english", "meaning": "comic meme sound" },
+        { "text": "viral comedy audio", "script": "hinglish", "meaning": "viral comedy audio" }
       ],
       "contributor": "",
       "license": "fair-use",
+      "commercial_use": false,
+      "attribution_required": true,
+      "rights_notes": "Extracted from YouTube compilation. Fair-use claim; original source and timestamp unknown. Verify rights before commercial use.",
       "added_at": "2026-12-30"
     },
     {
       "id": "hindi-trending-meme-8",
-      "title": "Trending Meme Sound 8",
+      "title": "Viral Comedy Sound 8",
       "language": "hindi",
       "region": "india",
-      "mood": [
-        "comic"
-      ],
+      "mood": ["comic"],
       "source": "YouTube: 15+ Trending Sound Effects | Viral Meme & Comedy Audio Pack",
       "source_url": "https://youtu.be/u21O25aFKzE",
+      "source_timestamp_seconds": null,
       "file": "audios/hindi/trending-meme-8.mp3",
       "download_url": "https://raw.githubusercontent.com/Zotixxx/medio/main/audios/hindi/trending-meme-8.mp3",
       "duration_seconds": 2.016,
       "format": "mp3",
       "sample_rate_hz": 44100,
-      "tags": [
-        "hindi",
-        "meme",
-        "trending",
-        "funny",
-        "extracted"
-      ],
+      "tags": ["hindi", "meme", "trending", "funny", "extracted"],
       "search_phrases": [
-        {
-          "text": "comic meme sound",
-          "script": "english",
-          "meaning": "comic meme sound"
-        },
-        {
-          "text": "viral comedy audio",
-          "script": "hinglish",
-          "meaning": "viral comedy audio"
-        }
+        { "text": "comic meme sound", "script": "english", "meaning": "comic meme sound" },
+        { "text": "viral comedy audio", "script": "hinglish", "meaning": "viral comedy audio" }
       ],
       "contributor": "",
       "license": "fair-use",
+      "commercial_use": false,
+      "attribution_required": true,
+      "rights_notes": "Extracted from YouTube compilation. Fair-use claim; original source and timestamp unknown. Verify rights before commercial use.",
       "added_at": "2026-12-30"
     },
     {
       "id": "hindi-trending-meme-9",
-      "title": "Trending Meme Sound 9",
+      "title": "Viral Comedy Sound 9",
       "language": "hindi",
       "region": "india",
-      "mood": [
-        "comic"
-      ],
+      "mood": ["comic"],
       "source": "YouTube: 15+ Trending Sound Effects | Viral Meme & Comedy Audio Pack",
       "source_url": "https://youtu.be/u21O25aFKzE",
+      "source_timestamp_seconds": null,
       "file": "audios/hindi/trending-meme-9.mp3",
       "download_url": "https://raw.githubusercontent.com/Zotixxx/medio/main/audios/hindi/trending-meme-9.mp3",
       "duration_seconds": 5.832,
       "format": "mp3",
       "sample_rate_hz": 44100,
-      "tags": [
-        "hindi",
-        "meme",
-        "trending",
-        "funny",
-        "extracted"
-      ],
+      "tags": ["hindi", "meme", "trending", "funny", "extracted"],
       "search_phrases": [
-        {
-          "text": "comic meme sound",
-          "script": "english",
-          "meaning": "comic meme sound"
-        },
-        {
-          "text": "viral comedy audio",
-          "script": "hinglish",
-          "meaning": "viral comedy audio"
-        }
+        { "text": "comic meme sound", "script": "english", "meaning": "comic meme sound" },
+        { "text": "viral comedy audio", "script": "hinglish", "meaning": "viral comedy audio" }
       ],
       "contributor": "",
       "license": "fair-use",
+      "commercial_use": false,
+      "attribution_required": true,
+      "rights_notes": "Extracted from YouTube compilation. Fair-use claim; original source and timestamp unknown. Verify rights before commercial use.",
       "added_at": "2026-12-30"
     },
     {
       "id": "hindi-trending-meme-10",
-      "title": "Trending Meme Sound 10",
+      "title": "Viral Comedy Sound 10",
       "language": "hindi",
       "region": "india",
-      "mood": [
-        "comic"
-      ],
+      "mood": ["comic"],
       "source": "YouTube: 15+ Trending Sound Effects | Viral Meme & Comedy Audio Pack",
       "source_url": "https://youtu.be/u21O25aFKzE",
+      "source_timestamp_seconds": null,
       "file": "audios/hindi/trending-meme-10.mp3",
       "download_url": "https://raw.githubusercontent.com/Zotixxx/medio/main/audios/hindi/trending-meme-10.mp3",
       "duration_seconds": 2.592,
       "format": "mp3",
       "sample_rate_hz": 44100,
-      "tags": [
-        "hindi",
-        "meme",
-        "trending",
-        "funny",
-        "extracted"
-      ],
+      "tags": ["hindi", "meme", "trending", "funny", "extracted"],
       "search_phrases": [
-        {
-          "text": "comic meme sound",
-          "script": "english",
-          "meaning": "comic meme sound"
-        },
-        {
-          "text": "viral comedy audio",
-          "script": "hinglish",
-          "meaning": "viral comedy audio"
-        }
+        { "text": "comic meme sound", "script": "english", "meaning": "comic meme sound" },
+        { "text": "viral comedy audio", "script": "hinglish", "meaning": "viral comedy audio" }
       ],
       "contributor": "",
       "license": "fair-use",
+      "commercial_use": false,
+      "attribution_required": true,
+      "rights_notes": "Extracted from YouTube compilation. Fair-use claim; original source and timestamp unknown. Verify rights before commercial use.",
       "added_at": "2026-12-30"
     },
     {
       "id": "hindi-trending-meme-11",
-      "title": "Trending Meme Sound 11",
+      "title": "Viral Comedy Sound 11",
       "language": "hindi",
       "region": "india",
-      "mood": [
-        "comic"
-      ],
+      "mood": ["comic"],
       "source": "YouTube: 15+ Trending Sound Effects | Viral Meme & Comedy Audio Pack",
       "source_url": "https://youtu.be/u21O25aFKzE",
+      "source_timestamp_seconds": null,
       "file": "audios/hindi/trending-meme-11.mp3",
       "download_url": "https://raw.githubusercontent.com/Zotixxx/medio/main/audios/hindi/trending-meme-11.mp3",
       "duration_seconds": 3.527,
       "format": "mp3",
       "sample_rate_hz": 44100,
-      "tags": [
-        "hindi",
-        "meme",
-        "trending",
-        "funny",
-        "extracted"
-      ],
+      "tags": ["hindi", "meme", "trending", "funny", "extracted"],
       "search_phrases": [
-        {
-          "text": "comic meme sound",
-          "script": "english",
-          "meaning": "comic meme sound"
-        },
-        {
-          "text": "viral comedy audio",
-          "script": "hinglish",
-          "meaning": "viral comedy audio"
-        }
+        { "text": "comic meme sound", "script": "english", "meaning": "comic meme sound" },
+        { "text": "viral comedy audio", "script": "hinglish", "meaning": "viral comedy audio" }
       ],
       "contributor": "",
       "license": "fair-use",
+      "commercial_use": false,
+      "attribution_required": true,
+      "rights_notes": "Extracted from YouTube compilation. Fair-use claim; original source and timestamp unknown. Verify rights before commercial use.",
       "added_at": "2026-12-30"
     }
   ]

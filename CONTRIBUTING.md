@@ -22,13 +22,14 @@ AI video agents find voices by typing what is spoken (e.g. `"ammi bacha le"`, `"
 
 ```json
 {
-  "id": "hindi-trending-meme-1",
-  "title": "Trending Meme Sound 1",
+  "id": "hindi-ammi-bacha-le-001",
+  "title": "Ammi Bacha Le — Trending Meme",
   "language": "hindi",
   "region": "india",
   "mood": ["comic"],
   "source": "YouTube: TOP 10 Trending memes sounds",
   "source_url": "https://youtu.be/hFlw4XCWEuU",
+  "source_timestamp_seconds": null,
   "file": "audios/hindi/trending-meme-1.mp3",
   "download_url": "https://raw.githubusercontent.com/Zotixxx/medio/main/audios/hindi/trending-meme-1.mp3",
   "duration_seconds": 5.832,
@@ -37,21 +38,30 @@ AI video agents find voices by typing what is spoken (e.g. `"ammi bacha le"`, `"
   "tags": ["hindi", "meme", "trending", "funny"],
   "search_phrases": [
     { "text": "अम्मी बचा ले", "script": "devanagari", "meaning": "Ammi, save me" },
-    { "text": "ammi bacha le", "script": "hinglish", "meaning": "Ammi, save me" }
+    { "text": "ammi bacha le", "script": "hinglish", "meaning": "Ammi, save me" },
+    { "text": "ammi bacha le re", "script": "hinglish", "meaning": "Ammi, save me (with emphasis)" }
   ],
   "contributor": "@yourhandle",
   "license": "fair-use",
+  "commercial_use": false,
+  "attribution_required": true,
+  "rights_notes": "Short clip from YouTube compilation. Fair-use claim; verify rights before commercial use.",
   "added_at": "2026-12-30"
 }
 ```
 
-**Required fields:** `id`, `title`, `language`, `file`, `download_url`, `duration_seconds`, `tags`, `search_phrases` (min 1 entry), `license`, `added_at`.
+**Required fields:** `id`, `title`, `language`, `file`, `download_url`, `duration_seconds`, `tags`, `search_phrases` (min 1 entry), `license`, `commercial_use`, `attribution_required`, `rights_notes`, `added_at`.
 
 **Supported `script` values:** `devanagari`, `hinglish`, `english`, `tamil`, `telugu`, `bengali`, `marathi`, `gujarati`, `kannada`, `malayalam`, `punjabi`.
 
 **Supported languages:** hindi, tamil, telugu, bengali, marathi, gujarati, kannada, malayalam, punjabi, other.
 
 **Supported moods:** dramatic, comic, sarcastic, emotional, entry, villain, mass, romantic, news, political, devotional, other.
+
+**Rights fields:**
+- `commercial_use` (boolean) — can this be used in commercial videos?
+- `attribution_required` (boolean) — must the original creator be credited?
+- `rights_notes` (string) — provenance, original source, timestamp, permission evidence
 
 ---
 

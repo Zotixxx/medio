@@ -8,36 +8,39 @@ assignees: ''
 
 ## Voice details
 
-- **Title:**
+- **Title:** (meaningful name, e.g. "Ammi Bacha Le — Hero Entry")
 - **Language:** (hindi / tamil / telugu / bengali / marathi / gujarati / kannada / malayalam / punjabi / other)
 - **Mood:** (dramatic / comic / sarcastic / emotional / entry / villain / mass / romantic / news / political / devotional / other)
 - **Source:** (movie / reel / page / channel name)
 - **Source URL:**
+- **Source timestamp (seconds):** (optional — where in the source the clip appears)
 - **Duration (seconds):**
-- **License:** (fair-use / creative-commons / public-domain)
+- **License:** (fair-use / creative-commons / public-domain / other)
+- **Commercial use allowed:** (yes / no)
+- **Attribution required:** (yes / no)
+- **Rights notes:** (provenance, original source, permission evidence)
 - **Tags:**
 - **Contributor handle:**
 
 ## Audio file (REQUIRED)
 
-I am attaching the audio file here / I can upload it to `audios/<language>/`.
+Attach the audio file (under ~10 seconds) or provide a public URL.
 File name: `audios/<language>/<filename>.mp3`
 
 ## Searchable phrase(s) (REQUIRED — at least one)
 
-Agents find voices by typing what is spoken. You must provide at least one searchable phrase so the clip is discoverable.
+Agents find voices by typing what is spoken. Provide at least one searchable phrase.
 
 Format: `text || script || meaning`
 
-| Field | Example | Description |
-|-------|---------|-------------|
-| text | अम्मी बचा ले | The actual words spoken |
-| script | devanagari | devanagari / hinglish / english / tamil / telugu / bengali / marathi / gujarati / kannada / malayalam / punjabi |
-| meaning | Ammi, save me | English translation |
+| Field | Example |
+|-------|---------|
+| text | अम्मी बचा ले |
+| script | devanagari / hinglish / english / tamil / telugu / bengali / marathi / gujarati / kannada / malayalam / punjabi |
+| meaning | Ammi, save me |
 
-**Phrase 1:** `अम्मी बचा ले || devanagari || Ammi, save me`
-**Phrase 2:** `ammi bacha le || hinglish || Ammi, save me` (optional)
-**Phrase 3:** `mother save me || english || mother save me` (optional)
+**Phrase 1:** `text || script || meaning`
+**Phrase 2:** `text || script || meaning` (optional — spelling variants like "ammi bacha le re")
 
 ## Notes
 

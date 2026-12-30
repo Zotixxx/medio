@@ -44,6 +44,7 @@ SUPPORTED_LICENSES = {"fair-use", "creative-commons", "public-domain", "other"}
 REQUIRED_FIELDS = [
     "id", "title", "language", "file", "download_url",
     "duration_seconds", "tags", "search_phrases", "license", "added_at",
+    "commercial_use", "attribution_required", "rights_notes",
 ]
 
 
@@ -150,6 +151,17 @@ def main():
         du = v.get("download_url", "")
         if du and not du.startswith(("http://", "https://")):
             warnings.append(f"{prefix}: download_url does not look like a URL: {du}")
+
+        # Rights fields sanity
+        cu = v.get("commercial_use")
+        if cu is not None and not isinstance(cu, bool):
+            errors.append(f"{prefix}: commercial_use must be boolean (true/false)")
+        ar = v.get("attribution_required")
+        if ar is not None and not isinstance(ar, bool):
+            errors.append(f"{prefix}: attribution_required must be boolean (true/false)")
+        rn = v.get("rights_notes", "")
+        if rn == "":
+            warnings.append(f"{prefix}: rights_notes is empty — add provenance/reuse guidance")
 
     # Summary
     if errors:

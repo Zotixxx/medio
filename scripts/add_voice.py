@@ -179,6 +179,12 @@ def main():
     parser.add_argument("--contributor", required=True, help="Contributor handle, e.g. @user")
     parser.add_argument("--added_at", default=None, help="Date YYYY-MM-DD (default: today)")
     parser.add_argument("--duration_seconds", type=float, default=None, help="Duration in seconds (auto-detected if omitted)")
+    parser.add_argument("--commercial_use", action="store_true", help="Commercial use is allowed")
+    parser.add_argument("--no_commercial_use", action="store_true", help="Commercial use is NOT allowed (default)")
+    parser.add_argument("--attribution_required", action="store_true", help="Attribution is required (default)")
+    parser.add_argument("--no_attribution", action="store_true", help="Attribution is NOT required")
+    parser.add_argument("--rights_notes", default="", help="Notes about rights and provenance")
+    parser.add_argument("--source_timestamp", type=float, default=None, help="Source timestamp in seconds (optional)")
 
     args = parser.parse_args()
 
@@ -219,6 +225,7 @@ def main():
         "mood": moods,
         "source": args.source,
         "source_url": args.source_url,
+        "source_timestamp_seconds": args.source_timestamp,
         "file": str(Path(args.audio).relative_to(REPO_ROOT)).replace(os.sep, "/"),
         "download_url": "",  # contributor must fill after push, or we can template it
         "duration_seconds": duration,
@@ -228,6 +235,9 @@ def main():
         "search_phrases": phrases,
         "contributor": args.contributor,
         "license": args.license,
+        "commercial_use": args.commercial_use and not args.no_commercial_use,
+        "attribution_required": args.attribution_required and not args.no_attribution,
+        "rights_notes": args.rights_notes,
         "added_at": added_at,
     }
 
