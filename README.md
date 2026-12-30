@@ -1,6 +1,6 @@
 # 🎙️ Medio — Indian Meme-Voice Library for AI Agents
 
-A collection of short Indian meme voices (dialogue clips, one-liners, regional soundbites) that AI video-editing agents can discover and use automatically.
+A collection of **481+ short Indian meme voices** (dialogue clips, one-liners, regional soundbites) that AI video-editing agents can discover and use automatically.
 
 ---
 
@@ -9,6 +9,8 @@ A collection of short Indian meme voices (dialogue clips, one-liners, regional s
 When an AI agent edits your video (in CapCut, DaVinci Resolve, Skydive, or any MCP-enabled tool), it still needs to find and download the right meme voice. Medio is a library of Indian meme voices with a machine-readable catalog, so the agent can look up a voice by what you say and download it — without you searching manually.
 
 **Repo:** https://github.com/Zotixxx/medio
+
+**Audio storage:** MP3s live in `audios/<language>/` and are served via raw GitHub URLs. Plan to migrate to a separate CDN once the library grows beyond ~500 clips.
 
 ---
 
