@@ -1,0 +1,20 @@
+# Medio
+# Ignore large audio binaries unless explicitly committed
+audios/*.mp3
+audios/*.wav
+!audios/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/
+npm-debug.log
+
+# Python
+__pycache__/
+*.pyc
+
+# Env
+.env

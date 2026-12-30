@@ -1,0 +1,24 @@
+---
+name: Voice Submission
+about: Propose a new Indian meme voice for the Medio catalog
+title: "[Voice] <language> - <title>"
+labels: ["voice-submission"]
+assignees: ''
+---
+
+## Voice details
+
+- **Title:**
+- **Language:** (hindi / tamil / telugu / bengali / marathi / gujarati / kannada / malayalam / punjabi / other)
+- **Mood:** (dramatic / comic / sarcastic / emotional / entry / villain / mass / romantic / news / political / devotional / other)
+- **Source:** (movie / reel / page / channel name)
+- **Source URL:**
+- **Duration (seconds):**
+- **License:** (fair-use / creative-commons / public-domain)
+- **Tags:**
+
+## Audio file
+
+I am attaching the audio file / I can upload it to `audios/<language>/`.
+
+## Notes

@@ -1,0 +1,12 @@
+{
+  "name": "medio-mcp-server",
+  "version": "1.0.0",
+  "description": "MCP server for the Medio Indian meme-voice catalog",
+  "type": "module",
+  "main": "server.js",
+  "bin": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {}
+}
