@@ -1,15 +1,42 @@
 {
   "version": "1.0.0",
   "description": "Indian meme-voice library catalog. See README.md for the full field reference.",
-  "languages": ["hindi", "tamil", "telugu", "bengali", "marathi", "gujarati", "kannada", "malayalam", "punjabi", "other"],
-  "moods": ["dramatic", "comic", "sarcastic", "emotional", "entry", "villain", "mass", "romantic", "news", "political", "devotional", "other"],
+  "languages": [
+    "hindi",
+    "tamil",
+    "telugu",
+    "bengali",
+    "marathi",
+    "gujarati",
+    "kannada",
+    "malayalam",
+    "punjabi",
+    "other"
+  ],
+  "moods": [
+    "dramatic",
+    "comic",
+    "sarcastic",
+    "emotional",
+    "entry",
+    "villain",
+    "mass",
+    "romantic",
+    "news",
+    "political",
+    "devotional",
+    "other"
+  ],
   "voices": [
     {
       "id": "hindi-hero-entry-001",
       "title": "Hero Entry Dialogue",
       "language": "hindi",
       "region": "north-india",
-      "mood": ["dramatic", "entry"],
+      "mood": [
+        "dramatic",
+        "entry"
+      ],
       "source": "Bollywood mass movie (example)",
       "source_url": "https://youtube.com/watch?v=EXAMPLE",
       "file": "audios/hindi/hero-entry.mp3",
@@ -17,7 +44,12 @@
       "duration_seconds": 4.2,
       "format": "mp3",
       "sample_rate_hz": 44100,
-      "tags": ["bollywood", "entry", "mass", "hero"],
+      "tags": [
+        "bollywood",
+        "entry",
+        "mass",
+        "hero"
+      ],
       "contributor": "@you",
       "license": "fair-use",
       "added_at": "2026-12-30"
@@ -27,7 +59,10 @@
       "title": "Tamil Mass Intro",
       "language": "tamil",
       "region": "tamil-nadu",
-      "mood": ["mass", "entry"],
+      "mood": [
+        "mass",
+        "entry"
+      ],
       "source": "Kollywood movie (example)",
       "source_url": "https://youtube.com/watch?v=EXAMPLE",
       "file": "audios/tamil/mass-intro.mp3",
@@ -35,7 +70,12 @@
       "duration_seconds": 3.8,
       "format": "mp3",
       "sample_rate_hz": 44100,
-      "tags": ["kollywood", "mass", "entry", "thalapathy"],
+      "tags": [
+        "kollywood",
+        "mass",
+        "entry",
+        "thalapathy"
+      ],
       "contributor": "@you",
       "license": "fair-use",
       "added_at": "2026-12-30"
@@ -45,7 +85,10 @@
       "title": "Iconic Telugu Dialogue",
       "language": "telugu",
       "region": "andhra-telangana",
-      "mood": ["dramatic", "mass"],
+      "mood": [
+        "dramatic",
+        "mass"
+      ],
       "source": "Tollywood movie (example)",
       "source_url": "https://youtube.com/watch?v=EXAMPLE",
       "file": "audios/telugu/iconic-dialogue.mp3",
@@ -53,7 +96,11 @@
       "duration_seconds": 5.1,
       "format": "mp3",
       "sample_rate_hz": 44100,
-      "tags": ["tollywood", "dialogue", "mass"],
+      "tags": [
+        "tollywood",
+        "dialogue",
+        "mass"
+      ],
       "contributor": "@you",
       "license": "fair-use",
       "added_at": "2026-12-30"
@@ -63,7 +110,10 @@
       "title": "Bengali Meme Soundbite",
       "language": "bengali",
       "region": "west-bengal",
-      "mood": ["comic", "sarcastic"],
+      "mood": [
+        "comic",
+        "sarcastic"
+      ],
       "source": "Bengali meme page (example)",
       "source_url": "https://instagram.com/reel/EXAMPLE",
       "file": "audios/bengali/meme-soundbite.mp3",
@@ -71,7 +121,12 @@
       "duration_seconds": 2.4,
       "format": "mp3",
       "sample_rate_hz": 44100,
-      "tags": ["bengali", "meme", "comic", "sarcastic"],
+      "tags": [
+        "bengali",
+        "meme",
+        "comic",
+        "sarcastic"
+      ],
       "contributor": "@you",
       "license": "fair-use",
       "added_at": "2026-12-30"
@@ -81,7 +136,10 @@
       "title": "Punjabi Dialogue One-Liner",
       "language": "punjabi",
       "region": "punjab",
-      "mood": ["comic", "mass"],
+      "mood": [
+        "comic",
+        "mass"
+      ],
       "source": "Pollywood movie (example)",
       "source_url": "https://youtube.com/watch?v=EXAMPLE",
       "file": "audios/punjabi/one-liner.mp3",
@@ -89,8 +147,90 @@
       "duration_seconds": 3.0,
       "format": "mp3",
       "sample_rate_hz": 44100,
-      "tags": ["pollywood", "dialogue", "comic"],
+      "tags": [
+        "pollywood",
+        "dialogue",
+        "comic"
+      ],
       "contributor": "@you",
+      "license": "fair-use",
+      "added_at": "2026-12-30"
+    },
+    {
+      "id": "hindi-trending-meme-1",
+      "title": "Trending Meme Sound 1",
+      "language": "hindi",
+      "region": "india",
+      "mood": [
+        "comic"
+      ],
+      "source": "YouTube: TOP 10 Trending memes sounds",
+      "source_url": "https://youtu.be/hFlw4XCWEuU",
+      "file": "audios/hindi/trending-meme-1.mp3",
+      "download_url": "https://raw.githubusercontent.com/Zotixxx/medio/main/audios/hindi/trending-meme-1.mp3",
+      "duration_seconds": 5.832,
+      "format": "mp3",
+      "sample_rate_hz": 44100,
+      "tags": [
+        "hindi",
+        "meme",
+        "trending",
+        "funny",
+        "extracted"
+      ],
+      "contributor": "",
+      "license": "fair-use",
+      "added_at": "2026-12-30"
+    },
+    {
+      "id": "hindi-trending-meme-2",
+      "title": "Trending Meme Sound 2",
+      "language": "hindi",
+      "region": "india",
+      "mood": [
+        "comic"
+      ],
+      "source": "YouTube: TOP 10 Trending memes sounds",
+      "source_url": "https://youtu.be/hFlw4XCWEuU",
+      "file": "audios/hindi/trending-meme-2.mp3",
+      "download_url": "https://raw.githubusercontent.com/Zotixxx/medio/main/audios/hindi/trending-meme-2.mp3",
+      "duration_seconds": 2.304,
+      "format": "mp3",
+      "sample_rate_hz": 44100,
+      "tags": [
+        "hindi",
+        "meme",
+        "trending",
+        "funny",
+        "extracted"
+      ],
+      "contributor": "",
+      "license": "fair-use",
+      "added_at": "2026-12-30"
+    },
+    {
+      "id": "hindi-trending-meme-3",
+      "title": "Trending Meme Sound 3",
+      "language": "hindi",
+      "region": "india",
+      "mood": [
+        "comic"
+      ],
+      "source": "YouTube: TOP 10 Trending memes sounds",
+      "source_url": "https://youtu.be/hFlw4XCWEuU",
+      "file": "audios/hindi/trending-meme-3.mp3",
+      "download_url": "https://raw.githubusercontent.com/Zotixxx/medio/main/audios/hindi/trending-meme-3.mp3",
+      "duration_seconds": 6.651,
+      "format": "mp3",
+      "sample_rate_hz": 44100,
+      "tags": [
+        "hindi",
+        "meme",
+        "trending",
+        "funny",
+        "extracted"
+      ],
+      "contributor": "",
       "license": "fair-use",
       "added_at": "2026-12-30"
     }
