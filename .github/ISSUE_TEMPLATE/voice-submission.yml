@@ -16,9 +16,31 @@ assignees: ''
 - **Duration (seconds):**
 - **License:** (fair-use / creative-commons / public-domain)
 - **Tags:**
+- **Contributor handle:**
 
-## Audio file
+## Audio file (REQUIRED)
 
-I am attaching the audio file / I can upload it to `audios/<language>/`.
+I am attaching the audio file here / I can upload it to `audios/<language>/`.
+File name: `audios/<language>/<filename>.mp3`
+
+## Searchable phrase(s) (REQUIRED — at least one)
+
+Agents find voices by typing what is spoken. You must provide at least one searchable phrase so the clip is discoverable.
+
+Format: `text || script || meaning`
+
+| Field | Example | Description |
+|-------|---------|-------------|
+| text | अम्मी बचा ले | The actual words spoken |
+| script | devanagari | devanagari / hinglish / english / tamil / telugu / bengali / marathi / gujarati / kannada / malayalam / punjabi |
+| meaning | Ammi, save me | English translation |
+
+**Phrase 1:** `अम्मी बचा ले || devanagari || Ammi, save me`
+**Phrase 2:** `ammi bacha le || hinglish || Ammi, save me` (optional)
+**Phrase 3:** `mother save me || english || mother save me` (optional)
 
 ## Notes
+
+- Keep clips under ~10 seconds.
+- Every submission must include both the audio file AND at least one searchable phrase.
+- AI agents: use `python scripts/add_voice.py` to submit programmatically, then run `python scripts/validate_catalog.py`.
