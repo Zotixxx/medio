@@ -39,6 +39,9 @@ AUDIO_DIR = STAGE_DIR / "audios"
 MANIFEST_PATH = STAGE_DIR / "manifest.csv"
 CATALOG_FRAGMENT_PATH = STAGE_DIR / "catalog_fragment.json"
 
+MEDIO_REPO = Path("/mnt/d/vs_code/medio")
+MEDIO_CATALOG = MEDIO_REPO / "catalog.json"
+
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/120.0 Safari/537.36",
@@ -121,6 +124,17 @@ def extract_clips_from_index(html):
     return unique
 
 
+def load_existing_ids():
+    """Load existing catalog IDs from the Medio repo to skip duplicates."""
+    if MEDIO_CATALOG.exists():
+        try:
+            cat = json.loads(MEDIO_CATALOG.read_text(encoding="utf-8"))
+            return {v["id"] for v in cat.get("voices", [])}
+        except Exception:
+            return set()
+    return set()
+
+
 def slugify_for_id(title):
     """Create a catalog ID from a title."""
     s = re.sub(r'[^a-z0-9]+', '-', title.lower()).strip('-')
@@ -169,11 +183,16 @@ def main():
 
     print(f"\nTotal unique clips: {len(all_clips)}")
 
+    # Load existing catalog IDs to skip duplicates
+    existing_ids = load_existing_ids()
+    print(f"Existing catalog IDs: {len(existing_ids)}")
+
     # Download MP3s
     manifest = []
     catalog_entries = []
     downloaded = 0
     skipped = 0
+    skipped_dup_id = 0
 
     for i, clip in enumerate(all_clips, 1):
         if downloaded >= args.target:
@@ -191,6 +210,14 @@ def main():
             manifest.append([slug, title, clip["page_url"], mp3_url, "skipped-exists"])
             continue
 
+        # Check if catalog ID already exists
+        cat_id = f"hindi-{slugify_for_id(title)}"
+        if cat_id in existing_ids:
+            print(f"[{i}/{len(all_clips)}] [skip] {cat_id} already in catalog")
+            skipped_dup_id += 1
+            manifest.append([slug, title, clip["page_url"], mp3_url, "skipped-dup-id"])
+            continue
+
         print(f"[{i}/{len(all_clips)}] downloading: {title} ({slug})")
         ok = download_mp3(mp3_url, dest)
         if ok:
@@ -198,7 +225,6 @@ def main():
             status = "ok"
 
             # Generate catalog entry
-            cat_id = f"hindi-{slugify_for_id(title)}"
             entry = {
                 "id": cat_id,
                 "title": title,
@@ -253,7 +279,8 @@ def main():
     print(f"Clips discovered: {len(all_clips)}")
     print(f"Downloaded: {downloaded}")
     print(f"Skipped (exists): {skipped}")
-    print(f"Failed: {len(all_clips) - downloaded - skipped}")
+    print(f"Skipped (dup ID): {skipped_dup_id}")
+    print(f"Failed: {len(all_clips) - downloaded - skipped - skipped_dup_id}")
     print(f"\nAudio files: {AUDIO_DIR}")
     print(f"Manifest: {MANIFEST_PATH}")
     print(f"Catalog fragment: {CATALOG_FRAGMENT_PATH}")
