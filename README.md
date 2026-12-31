@@ -1,6 +1,6 @@
 # 🎙️ Medio — Indian Meme-Voice Library for AI Agents
 
-A collection of **495+ short Indian meme voices** (dialogue clips, one-liners, regional soundbites) that AI video-editing agents can discover and use automatically.
+A collection of **1018+ short Indian meme voices** (dialogue clips, one-liners, regional soundbites) that AI video-editing agents can discover and use automatically.
 
 ---
 

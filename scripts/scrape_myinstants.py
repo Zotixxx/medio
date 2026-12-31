@@ -78,9 +78,9 @@ def extract_clips_from_index(html):
     """
     clips = []
 
-    # Find instant links: /en/instant/<slug>-<id>/ or /en/instant/<slug>/
+    # Find instant links: /<lang>/instant/<slug>-<id>/ or /<lang>/instant/<slug>/
     instant_pattern = re.compile(
-        r'href="(/en/instant/[^"]+)"[^>]*>([^<]+)</a>'
+        r'href="(/[a-z]{2}/instant/[^"]+)"[^>]*>([^<]+)</a>'
     )
     for match in instant_pattern.finditer(html):
         page_path = match.group(1)
@@ -90,8 +90,8 @@ def extract_clips_from_index(html):
         if not page_path.startswith("/en/instant/"):
             continue
 
-        # Extract slug from page path: /en/instant/<slug>-<id>/ or /en/instant/<slug>/
-        m = re.match(r"/en/instant/([^/]+?)/?$", page_path)
+        # Extract slug from page path: /<lang>/instant/<slug>-<id>/ or /<lang>/instant/<slug>/
+        m = re.match(r"/[a-z]{2}/instant/([^/]+?)/?$", page_path)
         if not m:
             continue
         slug_with_id = m.group(1)
@@ -148,6 +148,7 @@ def main():
     parser.add_argument("--delay", type=float, default=1.0, help="Delay between page requests (seconds)")
     parser.add_argument("--download-delay", type=float, default=0.5, help="Delay between MP3 downloads (seconds)")
     parser.add_argument("--target", type=int, default=500, help="Target number of clips to collect")
+    parser.add_argument("--index", type=str, default=INDEX_URL, help="Index URL to scrape")
     args = parser.parse_args()
 
     STAGE_DIR.mkdir(parents=True, exist_ok=True)
@@ -160,7 +161,7 @@ def main():
     print(f"Target: {args.target} clips\n")
 
     for page in range(1, args.max_pages + 1):
-        url = INDEX_URL if page == 1 else f"{INDEX_URL}?page={page}"
+        url = args.index if page == 1 else f"{args.index}?page={page}"
         print(f"[Page {page}] {url}")
         html = fetch(url)
         if not html:
